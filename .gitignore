@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Secrets / local state
+.env
+*.db
+*.sqlite3
+# Node
+node_modules/
+frontend/dist/
+# Large / downloadable artefacts
+dataset/yoga-82-skeletons-normalized/
+trained_models/pose_landmarker.task
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+training/train_log.txt

@@ -1,0 +1,20 @@
+# Render Blueprint: backend (Docker) + optional managed MySQL is NOT provided by Render; use an external MySQL
+# (PlanetScale, Aiven, Railway, ...) and set DATABASE_URL, or start with SQLite on a persistent disk.
+services:
+  - type: web
+    name: yoga-pose-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false          # set to your Vercel URL, e.g. https://your-app.vercel.app
+      - key: DATABASE_URL
+        sync: false          # e.g. mysql+pymysql://user:pass@host:3306/yoga
+      - key: ADMIN_EMAILS
+        sync: false
